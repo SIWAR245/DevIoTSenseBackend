@@ -14,7 +14,7 @@ const sensorTopicRoutes = require('./routes/sensorTopicRoutes');
 const app = express();
 const port =  3001; 
 
-const MONGO_URL ="mongodb://162.19.25.155:27017/smartinnov" ;
+const MONGO_URL ="mongodb://Iot:%40dmin2%40Iotsense@162.19.25.155:27017/smartinnov" ;
 
 mongoose.connect(MONGO_URL)
   .then(() => {
