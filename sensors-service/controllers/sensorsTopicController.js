@@ -1,7 +1,5 @@
 const SensorTopic = require('../models/sensorTopicModel');
 
-
-  
 exports.getSensorTopicsByMacAddress = async (req, res) => {
     try {
         console.log('Received MAC:', req.params.macAddress);
@@ -15,6 +13,9 @@ exports.getSensorTopicsByMacAddress = async (req, res) => {
             console.log('No sensor topics found for MAC:', macAddress);
             return res.status(404).json({ error: 'Sensor topics not found' });
         }
+
+        // Emit sensor data to all connected clients
+        req.app.locals.io.emit('sensorData', sensorTopics.map(topic => topic.payload));
 
         res.status(200).json(sensorTopics);
     } catch (error) {

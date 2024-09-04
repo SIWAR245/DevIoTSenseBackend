@@ -5,7 +5,6 @@ require('dotenv').config();
 const User = require('../models/AuthUser');
 const Token = require('../models/Token');
 const { sendResetPasswordVerificationEmail } = require('../nodemailerConfig');
-const { wss } = require('../server'); 
 const USERSERVICE_URL = 'http://userservice:3008';
 
 const { JWT_SECRET } = process.env;
