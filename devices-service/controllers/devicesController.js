@@ -47,6 +47,7 @@ const getDeviceById = async (req, res) => {
 const updateDeviceById = async (req, res) => {
   const { id } = req.params;
   try {
+    // Include frequency field in the update
     const updatedDevice = await Device.findByIdAndUpdate(id, req.body, { new: true });
     if (!updatedDevice) {
       return res.status(404).json({ message: 'Device not found or already updated' });
@@ -60,6 +61,7 @@ const updateDeviceById = async (req, res) => {
     res.status(500).json({ message: 'Internal server error' });
   }
 };
+
 
 // Delete a device by ID
 const deleteDeviceById = async (req, res) => {
@@ -78,6 +80,20 @@ const deleteDeviceById = async (req, res) => {
   }
 };
 
+const getDeviceByMac = async (req, res) => {
+  const { mac } = req.params;
+  try {
+    const device = await Device.findOne({ macAddress: mac });
+    if (!device) {
+      return res.status(404).json({ message: 'Device not found' });
+    }
+    res.status(200).json(device);
+
+    broadcast(req.app.locals.wss, { message: 'Device fetched by MAC', device });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
 const getDevicesByAdminId = async (req, res) => {
   try {
     const adminID = req.params.adminID;
@@ -105,5 +121,6 @@ module.exports = {
   updateDeviceById,
   deleteDeviceById,
   getDevicesByAdminId,
-  getDevicesByClientId
+  getDevicesByClientId,
+  getDeviceByMac
 };

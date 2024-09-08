@@ -27,8 +27,9 @@ const schema = new mongoose.Schema({
       required: false
     }
   },
-  paymentStatus: { type: Boolean,default: false, required: true },
-  paymentDate: { type: Date, required: true }
+  paymentStatus: { type: Boolean, default: false, required: true },
+  paymentDate: { type: Date, required: true },
+  frequency: { type: Number, required: true }
 }, {
   timestamps: true 
 });
