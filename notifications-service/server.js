@@ -5,6 +5,7 @@ const cors = require('cors');
 const { initWebSocket } = require('./websocket');
 const notificationRoutes = require('./routes/notificationsRoutes');
 require('dotenv').config();
+const checkAllDevices = require('./controllers/valuesListener');  // Adjust the path
 
 const app = express();
 const server = http.createServer(app);
@@ -24,6 +25,7 @@ initWebSocket(server);
 
 const PORT = 3010;
 server.listen(PORT, () => {
+  checkAllDevices();
   console.log(`Server running on port ${PORT}`);
  
 });
