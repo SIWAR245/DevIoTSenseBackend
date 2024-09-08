@@ -4,7 +4,7 @@ const createSensorModel = require('../models/aqualabTopicModel');
 const SensorTopic = require('../models/sensorTopicModel'); 
 
 const aqualabMongoURI = 'mongodb://162.19.25.155:27017/iotsense';
-const smartinnovMongoURI = process.env.MONGO_URI || 'mongodb://localhost:27017/smartinnov';
+const smartinnovMongoURI = process.env.MONGO_URI || 'mongodb://162.19.25.155 :27017/smartinnov';
 
 const aqualabConnection = mongoose.createConnection(aqualabMongoURI, {
   useNewUrlParser: true,

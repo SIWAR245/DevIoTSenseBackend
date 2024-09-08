@@ -3,7 +3,7 @@
 const { MongoClient } = require('mongodb');
 
 async function createTimeSeriesCollection() {
-  const uri = 'mongodb://host.docker.internal:27017'; 
+  const uri = 'mongodb://162.19.25.155 :27017'; 
   const client = new MongoClient(uri);
 
   try {

@@ -34,7 +34,7 @@ function sendMockData() {
 
   console.log('Sending data:', mockData);
 
-  axios.post('http://localhost:3001/sensorTopic', mockData)
+  axios.post('http://162.19.25.155 :3001/sensorTopic', mockData)
     .then(response => {
       console.log('Data sent successfully:', response.data);
     })

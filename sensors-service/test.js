@@ -3,7 +3,7 @@ const { MongoClient } = require('mongodb');
 const SensorTopic = require('./models/sensorTopicModel'); 
 
 const sourceUri = 'mongodb://162.19.25.155:27017';
-const targetUri = 'mongodb://host.docker.internal:27017/smartinnov';
+const targetUri = 'mongodb://162.19.25.155 :27017/smartinnov';
 
 const sourceDbName = 'iotsense';
 const sourceCollectionName = 'sensors';
