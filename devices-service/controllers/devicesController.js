@@ -1,7 +1,6 @@
 const Device = require('../models/devicesModel');
 const broadcast = require('../utils/broadcast');
 
-// Create a new device
 const createDevice = async (req, res) => {
   try {
     const device = new Device(req.body);
@@ -15,7 +14,6 @@ const createDevice = async (req, res) => {
   }
 };
 
-// Get all devices
 const getAllDevices = async (req, res) => {
   try {
     const devices = await Device.find();
@@ -27,7 +25,6 @@ const getAllDevices = async (req, res) => {
   }
 };
 
-// Get a device by ID
 const getDeviceById = async (req, res) => {
   const { id } = req.params;
   try {
@@ -43,7 +40,6 @@ const getDeviceById = async (req, res) => {
   }
 };
 
-// Update a device by ID
 const updateDeviceById = async (req, res) => {
   const { id } = req.params;
   try {
@@ -62,8 +58,6 @@ const updateDeviceById = async (req, res) => {
   }
 };
 
-
-// Delete a device by ID
 const deleteDeviceById = async (req, res) => {
   const { id } = req.params;
   try {
@@ -94,6 +88,7 @@ const getDeviceByMac = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
 const getDevicesByAdminId = async (req, res) => {
   try {
     const adminID = req.params.adminID;

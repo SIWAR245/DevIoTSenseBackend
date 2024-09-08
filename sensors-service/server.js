@@ -8,7 +8,6 @@ require('dotenv').config();
 const sensorsRoutes = require('./routes/sensorsRoutes');
 const sensorTypesRoutes = require('./routes/typesRoutes');
 const sensorTopicRoutes = require('./routes/sensorTopicRoutes');
-//const { pollSensorTopics } = require('./Listener'); 
 
 const app = express();
 const port = 3001; 
@@ -55,8 +54,6 @@ io.on('connection', (socket) => {
     console.log('Client disconnected');
   });
 });
-
-//setInterval(pollSensorTopics, 5000);
 
 process.on('unhandledRejection', (reason, promise) => {
   console.error('Unhandled Rejection at:', promise, 'reason:', reason);

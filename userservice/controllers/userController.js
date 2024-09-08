@@ -54,7 +54,6 @@ exports.deleteUser = async (req, res) => {
       return res.status(404).json({ msg: 'User not found' });
     }
 
-    // Broadcast to all WebSocket clients
     broadcast(req.app.locals.wss, { message: 'User deleted', userId });
 
     res.status(200).json({ msg: 'User deleted' });
@@ -253,14 +252,12 @@ exports.resetPassword = async (req, res) => {
   const { email, resetToken } = req.body;
 
   try {
-    // Update user document with resetToken
     const updatedUser = await User.findOneAndUpdate({ email }, { resetToken }, { new: true });
 
     if (!updatedUser) {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    // Send reset token to client or through email (implementation not shown here)
     res.json({ message: 'Reset token saved successfully' });
   } catch (error) {
     console.error('Error saving reset token:', error);

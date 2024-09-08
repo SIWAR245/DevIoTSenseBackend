@@ -3,7 +3,6 @@ const axios = require('axios');
 
 let lastProcessedId = null;
 
-// Base URL of the devices-service with external IP
 const DEVICE_SERVICE_URL = 'http://162.19.25.155:4002/devices/by-mac'; 
 
 async function pollSensorTopics() {
@@ -23,10 +22,8 @@ async function pollSensorTopics() {
             const response = await axios.get(`${DEVICE_SERVICE_URL}/${topic.payload.MAC}`);
             const device = response.data;
 
-            // Log the device frequency or any other relevant information
             console.log('Fetched device:', device);
 
-            // Access frequency (assuming it's a field in your device model)
             if (device.frequency) {
               console.log('Device frequency:', device.frequency);
             } else {

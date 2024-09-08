@@ -1,9 +1,6 @@
-// models/sensorTopicModel.js
-
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
-// Define a schema with flexible fields
 const sensorTopicSchema = new Schema({
   MAC: { type: String },
   topic: { type: String },

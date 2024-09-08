@@ -5,7 +5,7 @@ exports.addNotification = async (req, res) => {
   try {
     const { userIds, role, message, type, timestamp, title, read } = req.body;
     const notificationData = {
-      userId: userIds, // Changed to array
+      userId: userIds, 
       role,
       message,
       type,

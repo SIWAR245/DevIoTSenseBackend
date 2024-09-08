@@ -31,15 +31,14 @@ exports.getLatest20SensorTopicsByMacAddress = async (req, res) => {
         console.log('Fetching latest 20 sensor topics for MAC:', macAddress);
 
         const sensorTopics = await SensorTopic.find({ 'payload.MAC': macAddress })
-            .sort({ timestamp: -1 })  // Sort by timestamp in descending order
-            .limit(20);  // Limit the result to the last 20 readings
+            .sort({ timestamp: -1 })  
+            .limit(20);  
 
         if (sensorTopics.length === 0) {
             console.log('No sensor topics found for MAC:', macAddress);
             return res.status(404).json({ error: 'Sensor topics not found' });
         }
 
-        // Emit sensor data to all connected clients
         req.app.locals.io.emit('latest20SensorData', sensorTopics.map(topic => topic.payload));
 
         console.log('Fetched 20 sensor topics:', sensorTopics);
@@ -49,7 +48,6 @@ exports.getLatest20SensorTopicsByMacAddress = async (req, res) => {
         res.status(400).json({ error: 'Failed to retrieve sensor topics' });
     }
 };
-
 
 exports.getSensorTopicsByMacAddress = async (req, res) => {
     try {
@@ -65,7 +63,6 @@ exports.getSensorTopicsByMacAddress = async (req, res) => {
             return res.status(404).json({ error: 'Sensor topics not found' });
         }
 
-        // Emit sensor data to all connected clients
         req.app.locals.io.emit('sensorData', sensorTopics.map(topic => topic.payload));
 
         res.status(200).json(sensorTopics);
@@ -86,7 +83,6 @@ exports.getAllSensorTopics = async (req, res) => {
             return res.status(404).json({ error: 'No sensor topics found' });
         }
 
-        // Emit all sensor data to clients (if needed)
         req.app.locals.io.emit('allSensorData', sensorTopics.map(topic => topic.payload));
 
         res.status(200).json(sensorTopics);
@@ -101,21 +97,19 @@ exports.getSensorTopicsByMacAddressLast24h = async (req, res) => {
         const macAddress = req.params.macAddress.toLowerCase();
         console.log('Fetching sensor topics for MAC:', macAddress);
 
-        // Calculate the timestamp for 24 hours ago
         const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
         const sensorTopics = await SensorTopic.find({
             'payload.MAC': macAddress,
             timestamp: { $gte: twentyFourHoursAgo }
         })
-        .sort({ timestamp: -1 }); // Sort by timestamp in descending order
+        .sort({ timestamp: -1 }); 
 
         if (sensorTopics.length === 0) {
             console.log('No sensor topics found for MAC:', macAddress);
             return res.status(404).json({ error: 'No sensor topics found for the past 24 hours' });
         }
 
-        // Emit sensor data to all connected clients
         req.app.locals.io.emit('sensorDataLast24h', sensorTopics.map(topic => topic.payload));
 
         console.log('Fetched sensor topics for the last 24 hours:', sensorTopics);

@@ -8,7 +8,6 @@ function broadcast(wss, data) {
   });
 }
 
-// Create a new unit
 const createUnit = async (req, res) => {
   try {
     const unit = new Unit(req.body);
@@ -22,7 +21,6 @@ const createUnit = async (req, res) => {
   }
 };
 
-// Get all units
 const getAllUnits = async (req, res) => {
   try {
     const units = await Unit.find();
@@ -32,7 +30,6 @@ const getAllUnits = async (req, res) => {
   }
 };
 
-// Get a unit by ID
 const getUnitById = async (req, res) => {
   const { id } = req.params;
   try {
@@ -46,7 +43,6 @@ const getUnitById = async (req, res) => {
   }
 };
 
-// Update a unit by ID
 const updateUnitById = async (req, res) => {
   const { id } = req.params;
   try {
@@ -64,7 +60,6 @@ const updateUnitById = async (req, res) => {
   }
 };
 
-// Delete a unit by ID
 const deleteUnitById = async (req, res) => {
   const { id } = req.params;
   try {

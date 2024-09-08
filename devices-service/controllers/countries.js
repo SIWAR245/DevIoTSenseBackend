@@ -7,11 +7,10 @@ const getCountries = async (req, res) => {
     const countries = await Country.find().toArray();
     res.json(countries);
 
-    // Broadcast the event
     broadcast(req.app.locals.wss, { message: 'Countries fetched', countries });
   } catch (err) {
     console.error(err);
-    if (!res.headersSent) { // Ensure headers are not sent multiple times
+    if (!res.headersSent) { 
       res.status(500).json({ message: 'Server Error' });
     }
   }
@@ -26,11 +25,10 @@ const getCountryById = async (req, res) => {
     }
     res.status(200).json(country);
 
-    // Broadcast the event
     broadcast(req.app.locals.wss, { message: 'Country fetched', country });
   } catch (error) {
     console.error(error);
-    if (!res.headersSent) { // Ensure headers are not sent multiple times
+    if (!res.headersSent) { 
       res.status(500).json({ message: error.message });
     }
   }

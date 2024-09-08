@@ -92,7 +92,6 @@ const getSensorsByDevice = async (req, res) => {
   }
 };
 
-
 const getSensorBySensorID = async (req, res) => {
   const { sensorID } = req.params;  
   try {

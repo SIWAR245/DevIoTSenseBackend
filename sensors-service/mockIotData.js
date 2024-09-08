@@ -1,6 +1,5 @@
 const axios = require('axios');
 
-// Predefined list of 5 MAC addresses
 const macAddresses = [
   '8F:25:D4:B5:E3:3C',
   'FB:F6:69:43:48:55',
@@ -10,7 +9,6 @@ const macAddresses = [
   '00:1A:2B:3C:4D:5E'
 ];
 
-// Function to generate random sensor values
 function generateSensorData() {
   return {
     Temperature: parseFloat((Math.random() * 40).toFixed(2)),
@@ -24,7 +22,6 @@ function generateSensorData() {
 }
 
 function sendMockData() {
-  // Randomly select a MAC address from the list
   const macAddress = macAddresses[Math.floor(Math.random() * macAddresses.length)];
 
   const mockData = {
@@ -43,5 +40,4 @@ function sendMockData() {
     });
 }
 
-// Send data every 5 seconds
 setInterval(sendMockData, 5000);

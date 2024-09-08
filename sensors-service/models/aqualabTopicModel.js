@@ -1,4 +1,3 @@
-// models/aqualabTopicModel.js
 const mongoose = require('mongoose');
 
 const SensorSchema = new mongoose.Schema({
