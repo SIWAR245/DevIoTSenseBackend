@@ -8,6 +8,7 @@ router.get('/', deviceController.getAllDevices);
 router.get('/:id', deviceController.getDeviceById);
 router.patch('/:id', deviceController.updateDeviceById);
 router.delete('/:id', deviceController.deleteDeviceById);
+router.get('/by-mac/:mac', deviceController.getDeviceByMac);
 router.get('/admin/:adminID', deviceController.getDevicesByAdminId); 
 router.get('/client/:clientID', deviceController.getDevicesByClientId);
 

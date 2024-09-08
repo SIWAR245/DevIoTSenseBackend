@@ -1,4 +1,3 @@
-
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -6,23 +5,20 @@ const path = require('path');
 const { Server } = require('socket.io');
 require('dotenv').config();
 
-
 const sensorsRoutes = require('./routes/sensorsRoutes');
 const sensorTypesRoutes = require('./routes/typesRoutes');
 const sensorTopicRoutes = require('./routes/sensorTopicRoutes');
-const aqualabRoutes = require('./routes/aqualabTopicRoutes');
-const pollForChanges = require('./test'); 
+//const { pollSensorTopics } = require('./Listener'); 
 
 const app = express();
-const port =  3001; 
+const port = 3001; 
 
-const MONGO_URL ="mongodb://162.19.25.155 :27017/smartinnov" ;
+const MONGO_URL = "mongodb://Iot:%40dmin2%40Iotsense@162.19.25.155:27017/smartinnov";
 
 mongoose.connect(MONGO_URL)
   .then(() => {
     console.log('Connected to MongoDB');
-    pollForChanges()
-    })
+  })
   .catch(err => {
     console.error('Failed to connect to MongoDB', err);
   });
@@ -33,7 +29,6 @@ app.use(express.json());
 app.use('/sensors', sensorsRoutes);
 app.use('/sensorTypes', sensorTypesRoutes);
 app.use('/sensorTopic', sensorTopicRoutes);
-app.use('/aqualabTopic', aqualabRoutes); 
 
 const server = app.listen(port, () => {
   console.log(`Server running on port ${port}`);
@@ -60,6 +55,8 @@ io.on('connection', (socket) => {
     console.log('Client disconnected');
   });
 });
+
+//setInterval(pollSensorTopics, 5000);
 
 process.on('unhandledRejection', (reason, promise) => {
   console.error('Unhandled Rejection at:', promise, 'reason:', reason);

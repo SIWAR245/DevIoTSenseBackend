@@ -1,61 +1,52 @@
-// // listener.js
+const mongoose = require('mongoose');
+const axios = require('axios');
 
-// const { MongoClient } = require('mongodb');
-// const fs = require('fs');
+let lastProcessedId = null;
 
-// async function main() {
-//   const config = JSON.parse(fs.readFileSync('config.json', 'utf8'));
+// Base URL of the devices-service with external IP
+const DEVICE_SERVICE_URL = 'http://162.19.25.155:4002/devices/by-mac'; 
 
-//   const remoteClient = new MongoClient(config.remoteUri);
-//   const localClient = new MongoClient(config.localUri);
+async function pollSensorTopics() {
+  try {
+    const query = lastProcessedId ? { _id: { $gt: lastProcessedId } } : {};
+    const sensorTopics = await mongoose.connection.db.collection('sensortopics')
+      .find(query)
+      .toArray();
 
-//   try {
-//     await remoteClient.connect();
-//     const remoteDb = remoteClient.db(config.remoteDbName);
-//     const remoteCollection = remoteDb.collection(config.remoteCollectionName);
+    if (sensorTopics.length > 0) {
+      sensorTopics.forEach(async (topic) => {
 
-//     await localClient.connect();
-//     const localDb = localClient.db(config.localDbName);
-//     const localCollection = localDb.collection(config.localCollectionName);
+        if (topic.payload && topic.payload.MAC) {
+          console.log('New sensor topic MAC address:', topic.payload.MAC);
 
-//     console.log('Listening for changes in the remote sensors collection...');
+          try {
+            const response = await axios.get(`${DEVICE_SERVICE_URL}/${topic.payload.MAC}`);
+            const device = response.data;
 
-//     const changeStream = remoteCollection.watch();
+            // Log the device frequency or any other relevant information
+            console.log('Fetched device:', device);
 
-//     changeStream.on('change', async (change) => {
-//       if (change.operationType === 'insert') {
-//         const data = change.fullDocument;
+            // Access frequency (assuming it's a field in your device model)
+            if (device.frequency) {
+              console.log('Device frequency:', device.frequency);
+            } else {
+              console.log('Frequency not found in device:', device);
+            }
+          } catch (error) {
+            console.error('Error fetching device by MAC address:', error.message);
+          }
+        } else {
+          console.log('MAC address not found in document:', topic);
+        }
 
-//         // Transform data if needed
-//         const transformedData = {
-//           timestamp: new Date(data.timestamp),
-//           deviceInfo: {
-//             MAC: data.payload.MAC,
-//             topic: data.topic
-//           },
-//           readings: {
-//             EC: data.payload.EC,
-//             Temperature_PCTZB: data.payload.Temperature_PCTZB,
-//             Salinity: data.payload.Salinity,
-//             PH: data.payload.PH,
-//             ORP: data.payload.ORP,
-//             Oxygen_Percent: data.payload.Oxygen_Percent,
-//             Oxygen_mgL: data.payload.Oxygen_mgL,
-//             Battery: data.payload.Battery
-//           },
-//           qos: data.qos,
-//           retain: data.retain,
-//           _msgid: data._msgid
-//         };
+        lastProcessedId = topic._id;  
+      });
+    }
+  } catch (error) {
+    console.error('Error polling sensor topics:', error);
+  }
+}
 
-//         await localCollection.insertOne(transformedData);
-//         console.log('Data inserted into local collection:', transformedData);
-//       }
-//     });
-
-//   } catch (err) {
-//     console.error('Error:', err);
-//   }
-// }
-
-// main();
+module.exports = {
+  pollSensorTopics
+};
